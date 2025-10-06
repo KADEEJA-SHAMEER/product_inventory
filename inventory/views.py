@@ -38,7 +38,7 @@ def add_product(request):
     return render(request,'add_product.html')
 
 def view_products(request):
-    products = Product.objects.all()  # fetch all products from DB
+    products = Product.objects.all()
     return render(request, 'view_product.html', {'products': products})
 
 def record_sale(request):
@@ -57,7 +57,7 @@ def record_sale(request):
             product.quantity -= quantity_sold
             product.save()
             messages.success(request, f"Sale recorded! {quantity_sold} unit(s) of '{product.name}' sold.")
-            return redirect('/')
+            return redirect('/record-sale')
         else :
             messages.error(request, " Product not found.")
             return redirect('/record-sale')
@@ -73,7 +73,7 @@ def record_purchase(request):
             product.quantity += quantity_purchased
             product.save()
             messages.success(request, f"purchase recorded! {quantity_purchased} unit(s) of '{product.name}' purchased.")
-            return redirect('/')
+            return redirect('/record-purchase')
         else :
             messages.error(request, " Product not found.")
             return redirect('/record-sale')
